@@ -1,1 +1,1 @@
-Specification of the task as a policy development challenge:
+oprc_env is a Haskell package which provides a simulator for Kevin Bradner's M.S. thesis at Case Western Reserve University, under the supervision of Prof. Wyatt Newman. The goal of the thesis is to develop a reinforcement learning algorithm which learns efficient policies for multi-agent robotic coverage of uncertain environments.
