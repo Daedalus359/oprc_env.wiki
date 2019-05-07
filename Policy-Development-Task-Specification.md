@@ -16,4 +16,4 @@ See: WorldView, NextActions
 
 _Note that the term 'policy' may refer either to an instance of the above typeclass or to the general reinforcement learning notion of a policy._
 
-At minimum, an agent must have an instance of policy to work with oprc_env effectively. 
+At minimum, an agent must have an instance of policy to work with oprc_env. 
