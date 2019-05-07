@@ -11,3 +11,6 @@ The most important piece of the environment-agent interface is the [**policy**](
 class Policy p where
   nextMove :: p -> WorldView -> NextActions
 ```
+
+_Note that the term 'policy' may refer either to an instance of the above typeclass or to the general reinforcement learning notion of a policy._
+
