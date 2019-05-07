@@ -10,6 +10,10 @@ In this environment, a reinforcement learning agent is tasked with observing the
 
 Each drone may be controlled independently, and observes subsets of the terrain directly below it. Drones may fly at a high altitude, in which case they can observe a large area of land in low detail. Drones may also fly low, observing a smaller portion of the search space in high detail. A drone may also ascend and descend to swap between these two altitudes. Finally, drones may of course move horizontally, so that they may observe new patches of the search space.
 
+The individual patches of land which make up the search space may require either low or high levels of scrutiny. A patch which requires high scrutiny will be fully observed by a drone viewing it from a low altitude. If a drone views this patch from a high altitude, the patch will be classified as requiring high scrutiny, and this information will be made available to the planing system. However, this same patch will not be fully observed until it is viewed from a low altitude.
+
+The goal of this task is to fully observe each point in the search space in as few time steps as possible. At any point, an agent performing this task has access to a description of where all of the patches in the search space are, as well as the information known about each of these patches based on observations made in the task so far.
+
 ### The Policy Typeclass
 The most important piece of the environment-agent interface is the [**policy**](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/Policy.hs#L10-L11) typeclass:
 
@@ -26,7 +30,7 @@ At minimum, an agent must have an instance of policy to interact with oprc_env. 
 
 ### The Environment
 
-A fundamental data structure in this project is the [Environment](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/Env.hs#L76). Environments can be thought of as a 
+One fundamental data structure in this project is the [Environment](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/Env.hs#L76). Environments can be thought of as a 
 
 ```
 type Environment = Map.Map Position Patch
