@@ -148,6 +148,16 @@ data IntercardinalDir = NE | SE | NW | SW
   deriving (Show, Eq)
 ```
 
+In order to represent an ensemble of drones, each drone is given an ID number. Then the [DroneList](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Ensemble.hs#L6-L9) datatype represents the collection of drones being controlled in the current task:
+
+```
+data Drone = DroneID Integer
+  deriving (Eq, Show)
+
+
+type DroneList = [Drone]
+```
+
 ### Costs and Reward Information
 
 Actions each take a certain amount of time to complete [(Timed)](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L22-L26):
