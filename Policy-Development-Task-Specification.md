@@ -18,5 +18,5 @@ _Note that the term 'policy' may refer either to an instance of the above typecl
 
 At minimum, an agent must have an instance of policy to interact with oprc_env. To understand what a reasonable instance of **policy** looks like, it will help to describe the task - and the data structures used to represent it's many parts - in more detail.
 
-###Task Specification
+### Task Specification
 
