@@ -136,8 +136,7 @@ data VerticalDirection = Ascend | Descend
   deriving (Eq, Show)
 ```
 
-[Cardinal Directions](data VerticalDirection = Ascend | Descend
-  deriving (Eq, Show))
+[Cardinal Directions](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Env.hs#L48-L49)
 ```
 data CardinalDir = North | South | East | West
   deriving (Show, Eq)
