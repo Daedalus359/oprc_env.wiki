@@ -164,7 +164,37 @@ Finally, the [EnsembleStatus](https://github.com/Daedalus359/oprc_env/blob/ce36a
 type EnsembleStatus = [(Drone, DroneStatus)]
 ```
 
+### Policy, Again
+
+Now that some key datatypes have been explained, consider the [**policy**](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/Policy.hs#L10-L11) typeclass again:
+
+```
+class Policy p where
+  nextMove :: p -> WorldView -> NextActions
+```
+
+nextMove <policy> takes a [WorldView](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/EnvView.hs#L22-L28) as input:
+
+```
+data WorldView = 
+  WorldView {
+    getView :: EnvironmentInfo
+  , getDroneList :: Ensemble.DroneList
+  , getEnsembleStatus :: Ensemble.EnsembleStatus
+  }
+  deriving Eq
+```
+
+Once applied to a WorldView, nextMove must yield a [NextActions](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/WorldState.hs#L23), which represents what a drone should do next:
+```
+type NextActions = [(Drone, Action)]
+```
+
+At this point, enough information has been provided to implement a policy which is technically valid. The remaining notes give some information about the reward structure in the environment, as well as other relevant information about the way drones interact with the world.
+
 ### Costs and Reward Information
+
+Though it is possible to learn this information directly from experience in the reinforcement learning setting, here is some information about the specific dynamics of this environment.
 
 Actions each take a certain amount of time to complete [(Timed)](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L22-L26):
 
