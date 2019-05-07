@@ -84,4 +84,69 @@ data PatchInfo =
   deriving Eq
 ```
 
-This reinforcement learning task terminates when 
+The [EnvironmentInfo](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/EnvView.hs#L20) datatype represents the information known by an agent about the environment as a whole. It contains the same collection of Positions as the corresponding Environment. This datatype is a crucial component of the WorldView data supplied to an agent, as seen in Policy.
+
+### Drone
+
+In addition to the environment itself, oprc_env simulates a collection of drones which observe the search region. As previously described, a drone may either occupy a high or low altitude. Therefore, the position of a drone is its (x, y) coordinates together with an altitude. This is represented by [DronePosition](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L6-L7):
+
+```
+data DronePosition = DronePos Env.Position Env.Altitude
+  deriving (Eq, Show)
+```
+
+Drones also possess a status. A drone may be:
+* waiting for a command
+* assigned a command, but not yet acting
+* in the middle of executing an action
+
+This is represented by [DroneStatus](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L32-L38):
+
+```
+type StepsRemaining = Integer
+
+
+data DroneStatus =
+    Unassigned
+  | Assigned Action
+  | Acting Action StepsRemaining
+  deriving (Eq, Show)
+```
+
+The action assigned to a drone may be any of:
+* Moving horizontally (North, South-West, etc.)
+* Moving Vertically
+* Hovering
+
+Relevant code snippets:
+
+[Action](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L12-L17)
+```
+data Action =
+    MoveCardinal Env.CardinalDir
+  | MoveIntercardinal Env.IntercardinalDir
+  | MoveVertical VerticalDirection
+  | Hover
+  deriving (Eq, Show)
+```
+
+[VerticalDirection](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L9-L10)
+```
+data VerticalDirection = Ascend | Descend
+  deriving (Eq, Show)
+```
+
+[Cardinal Directions](data VerticalDirection = Ascend | Descend
+  deriving (Eq, Show))
+```
+data CardinalDir = North | South | East | West
+  deriving (Show, Eq)
+```
+
+[Intercardinal Directions](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Env.hs#L57-L58)
+```
+data IntercardinalDir = NE | SE | NW | SW
+  deriving (Show, Eq)
+```
+
+This reinforcement learning task terminates when
