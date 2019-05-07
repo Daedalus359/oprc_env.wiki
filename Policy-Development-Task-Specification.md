@@ -66,4 +66,6 @@ The environment data structure simply associates each element in a collection of
 
 The [Env](https://github.com/Daedalus359/oprc_env/blob/master/src/Env.hs) module contains many useful functions to operate on these data structures.
 
+### Views
+
 This reinforcement learning task terminates when 
