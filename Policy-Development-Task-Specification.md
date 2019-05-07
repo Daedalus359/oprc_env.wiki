@@ -32,10 +32,34 @@ At minimum, an agent must have an instance of policy to interact with oprc_env. 
 
 ### The Environment
 
-One fundamental data structure in this project is the [Environment](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/Env.hs#L76). Environments can be thought of as a 
+One fundamental data structure in this project is the [Environment](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/Env.hs#L76):
 
 ```
 type Environment = Map.Map Position Patch
+```
+
+Environments can be thought of as a two dimensional surface made of individual units of land. In this project, such a unit of land is called a [Patch](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Env.hs#L21-L27). A patch contains information describing what level of scrutiny is required to observe it:
+
+```
+--Levels of Scrutiny that may be required
+data DetailReq = Close | Far
+  deriving (Eq, Show)
+
+
+--a patch is a single spot in the map
+data Patch = Patch DetailReq
+  deriving Eq
+```
+
+Each patch in the environment is associated with a location. Locations are represented by the [Position](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Env.hs#L7-L11) datatype, which effectively represents a pair of Cartesian coordinates:
+
+```
+type XCoord = Integer
+type YCoord = Integer
+
+
+data Position = Position XCoord YCoord
+  deriving Eq
 ```
 
 As the datatype definition suggests, the 
