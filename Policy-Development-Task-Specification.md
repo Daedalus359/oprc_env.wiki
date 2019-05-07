@@ -148,6 +148,8 @@ data IntercardinalDir = NE | SE | NW | SW
   deriving (Show, Eq)
 ```
 
+### Costs and Reward Information
+
 Actions each take a certain amount of time to complete [(Timed)](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L22-L26):
 
 ```
@@ -157,5 +159,15 @@ instance Timed Action where
   duration (MoveIntercardinal _ ) = 14
   duration (MoveVertical _ ) = 10
 ```
+
+The altitude a drone occupies affects the amount that it can view. A low flying drone can view the patch below it, whereas a high flying drone can view this patch as well as its eight neighbors:
+
+```
+viewableFrom :: DronePosition -> [Position]
+viewableFrom (DronePos pos Low) = [pos]
+viewableFrom (DronePos pos High) = pos : (Env.neighborsOf pos)
+```
+
+
 
 This reinforcement learning task terminates when
