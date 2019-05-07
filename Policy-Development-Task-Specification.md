@@ -214,6 +214,4 @@ viewableFrom (DronePos pos Low) = [pos]
 viewableFrom (DronePos pos High) = pos : (Env.neighborsOf pos)
 ```
 
-
-
-This reinforcement learning task terminates when
+This reinforcement learning task terminates when all patches in the environment have been fully observed.
