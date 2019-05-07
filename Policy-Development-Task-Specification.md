@@ -66,6 +66,22 @@ The environment data structure simply associates each element in a collection of
 
 The [Env](https://github.com/Daedalus359/oprc_env/blob/master/src/Env.hs) module contains many useful functions to operate on these data structures.
 
-### Views
+### The Environment View
+
+The information stored in **Environment** is not directly accessible to an agent performing this task. Rather, the agent must operate on partial information about the environment which becomes more complete as the task progresses. An agent may have three levels of knowledge about a patch:
+
+* The patch has not been seen; nothing is known about it
+* The patch has been seen, but requires higher scrutiny to observe completely
+* The patch has been fully observed.
+
+Information known about an individual patch is represented by [PatchInfo](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/EnvView.hs#L8-L13). 
+```
+--given a patch of land, what do we know about it?
+data PatchInfo =
+    Unseen --nothing is known about the patch
+  | Classified DetailReq --only the type of the patch is known
+  | FullyObserved Env.Patch --this patch has been adequately observed
+  deriving Eq
+```
 
 This reinforcement learning task terminates when 
