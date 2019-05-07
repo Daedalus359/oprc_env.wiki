@@ -16,4 +16,7 @@ See: [WorldView](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430
 
 _Note that the term 'policy' may refer either to an instance of the above typeclass or to the general reinforcement learning notion of a policy._
 
-At minimum, an agent must have an instance of policy to interact with oprc_env. 
+At minimum, an agent must have an instance of policy to interact with oprc_env. To understand what a reasonable instance of **policy** looks like, it will help to describe the task - and the data structures used to represent it's many parts - in more detail.
+
+###Task Specification
+
