@@ -12,7 +12,7 @@ class Policy p where
   nextMove :: p -> WorldView -> NextActions
 ```
 
-See: WorldView, NextActions
+See: [WorldView](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/EnvView.hs#L22-L28), [NextActions](https://github.com/Daedalus359/oprc_env/blob/ddfc5125ee879d9430ccd1acdaa4566570055ad9/src/WorldState.hs#L23)
 
 _Note that the term 'policy' may refer either to an instance of the above typeclass or to the general reinforcement learning notion of a policy._
 
