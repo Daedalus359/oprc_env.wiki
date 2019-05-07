@@ -215,3 +215,11 @@ viewableFrom (DronePos pos High) = pos : (Env.neighborsOf pos)
 ```
 
 This reinforcement learning task terminates when all patches in the environment have been fully observed.
+
+At each time step, the reward signal will be computed as a sum of the following components
+* 0.9 for each patch which has become fully observed since the last time step
+* 0.1 for each patch which has become classified in the last time step
+
+Patches which go from completely unclassified to fully observed in one observation trigger both conditions, for a total reward of one.
+
+Note that the reward signal has not yet been implemented in code.
