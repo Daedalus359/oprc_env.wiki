@@ -158,6 +158,12 @@ data Drone = DroneID Integer
 type DroneList = [Drone]
 ```
 
+Finally, the [EnsembleStatus](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Ensemble.hs#L11) represents what each drone in the collection is doing:
+
+```
+type EnsembleStatus = [(Drone, DroneStatus)]
+```
+
 ### Costs and Reward Information
 
 Actions each take a certain amount of time to complete [(Timed)](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L22-L26):
