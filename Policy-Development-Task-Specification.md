@@ -148,4 +148,14 @@ data IntercardinalDir = NE | SE | NW | SW
   deriving (Show, Eq)
 ```
 
+Actions each take a certain amount of time to complete [(Timed)](https://github.com/Daedalus359/oprc_env/blob/ce36aad0be346ba37027c15d462fe0ed63949613/src/Drone.hs#L22-L26):
+
+```
+instance Timed Action where
+  duration Hover = 1
+  duration (MoveCardinal _) = 10
+  duration (MoveIntercardinal _ ) = 14
+  duration (MoveVertical _ ) = 10
+```
+
 This reinforcement learning task terminates when
