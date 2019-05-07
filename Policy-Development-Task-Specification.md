@@ -64,4 +64,6 @@ data Position = Position XCoord YCoord
 
 The environment data structure simply associates each element in a collection of locations with the type of patch which can be found at that location. Though it is not represented this way in the code, it is sometimes helpful to think of the environment as a graph, where each node in the graph represents a (Position, Patch) pair, and edges exist between nodes whose x and y coordinates each differ by no more than one. Valid values for environment must be [connected](https://en.wikipedia.org/wiki/Connectivity_(graph_theory)), i.e. a path must exist between any two nodes in the environment.
 
+The [Env](src/Env.hs) module contains many useful functions to operate on these data structures.
+
 This reinforcement learning task terminates when 
