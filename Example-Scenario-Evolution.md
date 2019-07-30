@@ -162,3 +162,31 @@ The scenario has ended. All patches have been observed.
 
 This policy took a total of 35 time steps to fully observe its entire environment.
 
+### Second Policy Performance
+
+A second policy stays low the entire time, and simply visits every location in the environment. This will always work, but it turns out to be particularly inefficient on this particular map.
+
+For brevity, log output has been omitted. This policy makes a total of eight moves after its initial hover step. All of these moves are cardinal motions, and they simply snake from west to east at y = 0, then move to y = 1, then move east to west, etc. This policy takes a total of 81 time steps (1 hover for 1 time step, 8 cardinal motions for 10 time steps each).
+
+## Alternate Environment Analysis
+
+This first environment was particularly well suited to the "high sweep first" approach, so that policy was over twice as fast as its competitor. In contrast, the "all-low" policy would have performed better on an environment like this:
+
+```
+HHHLHHH
+```
+
+In the above case, the "all-low" policy takes 61 time steps, whereas the "high sweep first" policy takes the following steps
+* ascend (10 steps)
+* move to the second patch from the right (50 steps)
+* descend (10 steps)
+* move to the patch on the right (10 steps)
+* move to the second patch from the left (50 steps)
+
+With the initial hover step, this makes the "high sweep first" policy clock in at 131 time steps, over twice what the "all-low" policy took.
+
+## Conclusion
+
+This example quickly demonstrates how some policies are more efficient than others, depending on the environment. Though the examples shown give two very small and extreme cases, it should be possible to see that a good policy would take into account the distribution of possible maps, to whatever extent that information is available.
+
+This motivates the idea that, for a collection of random environments generated according to somewhat complex principles, a machine learning approach to policy design may be appropriate. Hopefully, a solution designed this way will develop sophisticated techniques for understanding and predicting its environment based on partial information, and will therefore perform better than any non-data-driven policy ever could.
