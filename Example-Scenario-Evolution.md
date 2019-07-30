@@ -20,14 +20,35 @@ The first of these data structures is an EnvironmentInfo, which represents what 
 
 The second data structure is an EnsembleStatus, which represents the current activity of the drone swarm. In this case, the "swarm" is a single drone, located at position (1,1), assigned to Hover for one time step.
 
-The initial state of the environment can thus be visualized like so:
-
-```
-???
-???
-**?**??
-```
-
 ## First Policy Performance
 
-Here is a textual representation of the world
+Here is a textual representation of the world at its initial state, in which no actions have been taken:
+
+```
+WorldState:
+  Environment:
+    (Position: (0, 0),Patch: Scrutiny Needed: Far)
+    (Position: (0, 1),Patch: Scrutiny Needed: Far)
+    (Position: (0, 2),Patch: Scrutiny Needed: Far)
+    (Position: (1, 0),Patch: Scrutiny Needed: Far)
+    (Position: (1, 1),Patch: Scrutiny Needed: Close)
+    (Position: (1, 2),Patch: Scrutiny Needed: Far)
+    (Position: (2, 0),Patch: Scrutiny Needed: Far)
+    (Position: (2, 1),Patch: Scrutiny Needed: Far)
+    (Position: (2, 2),Patch: Scrutiny Needed: Far)
+  EnvInfo
+    (Position: (0, 0),Unseen)
+    (Position: (0, 1),Unseen)
+    (Position: (0, 2),Unseen)
+    (Position: (1, 0),Unseen)
+    (Position: (1, 1),Unseen)
+    (Position: (1, 2),Unseen)
+    (Position: (2, 0),Unseen)
+    (Position: (2, 1),Unseen)
+    (Position: (2, 2),Unseen)
+  Ensemble Status:
+    Drone #1
+      Low over Position: (0, 0), assigned to Hover
+The following drones are Unassigned and will respond to a NextActions instruction
+[]
+```
